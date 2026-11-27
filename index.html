@@ -2,56 +2,83 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PadhLeBhai - All Boards All Subjects</title>
+<title>PadhLeBhai - College</title>
 <style>
-body{background:#000;color:#fff;font-family:Arial;padding:15px;text-align:center}
-h1{color:#a3e635;font-size:32px}
-select{width:100%;padding:14px;border-radius:12px;font-weight:bold;background:#a3e635;margin:8px 0;font-size:16px}
+body{background:linear-gradient(180deg,#4c1d95,#be185d,#111827);color:#fff;font-family:Arial;padding:15px;text-align:center;min-height:100vh}
+h1{color:#fff;font-size:32px;text-shadow:0 2px 10px #000}
+select{width:100%;padding:14px;border-radius:12px;font-weight:bold;background:#fff;color:#4c1d95;margin:8px 0;font-size:16px;border:none}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:5px}
-.tabs button{background:#222;color:#fff;border:none;padding:10px 16px;border-radius:20px;white-space:nowrap}
-.tabs button.active{background:#a3e635;color:#000;font-weight:bold}
-.card{background:#1a1a1a;padding:16px;border-radius:16px;margin-bottom:12px;text-align:left}
-.card button{width:100%;background:#a3e635;border:none;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
+.tabs button{background:rgba(255,255,255,0.2);color:#fff;border:1px solid #fff;border:none;padding:10px 16px;border-radius:20px;white-space:nowrap}
+.tabs button.active{background:#fff;color:#be185d;font-weight:bold}
+.card{background:#fff;color:#111;padding:16px;border-radius:16px;margin-bottom:12px;text-align:left;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+.card h3{color:#be185d}
+.card button{width:100%;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
 </style>
 </head>
 <body>
-<h1>📚 PadhLeBhai</h1>
+<h1>🎓 PadhLeBhai College</h1>
 <p>Confuse Mat Ho, Bas Padh Le Bhai! | By Divyanshi Priya</p>
 
-<select id="board" onchange="render()">
-<option>Bihar Board - BSEB</option>
-<option>UP Board - UPMSP</option>
-<option>CBSE Board</option>
-<option>MP Board</option>
-<option>Rajasthan Board - RBSE</option>
-<option>Jharkhand Board - JAC</option>
-<option>West Bengal Board</option>
-<option>Maharashtra Board</option>
-<option>Haryana Board</option>
-<option>Punjab Board - PSEB</option>
-<option>Odisha Board</option>
-<option>Gujarat Board - GSEB</option>
+<select id="course" onchange="setCourse()">
+<option>B.Tech / B.E.</option>
+<option>BCA</option>
+<option>B.Sc</option>
+<option>B.Com</option>
+<option>B.A.</option>
+<option>BBA</option>
+<option>MBA</option>
+<option>MCA</option>
+<option>Diploma / Polytechnic</option>
 </select>
 
-<select id="cls" onchange="setCls()">
-<option>Class 6</option>
-<option>Class 7</option>
-<option>Class 8</option>
-<option>Class 9</option>
-<option selected>Class 10</option>
-<option>Class 11</option>
-<option>Class 12</option>
+<select id="sem" onchange="render()">
+<option>Semester 1</option>
+<option>Semester 2</option>
+<option>Semester 3</option>
+<option>Semester 4</option>
+<option>Semester 5</option>
+<option>Semester 6</option>
+<option>Semester 7</option>
+<option>Semester 8</option>
 </select>
 
 <div class="tabs" id="tabs"></div>
 <div id="list"></div>
 
 <script>
-let S={"Class 6":["Maths","Science","Hindi","English","SST","Sanskrit"],"Class 7":["Maths","Science","Hindi","English","SST","Sanskrit"],"Class 8":["Maths","Science","Hindi","English","SST","Sanskrit","Computer"],"Class 9":["Maths","Science","SST","Hindi","English","Sanskrit"],"Class 10":["Maths","Science","Social Science","Hindi","English","Sanskrit","Computer"],"Class 11":["Physics","Chemistry","Maths","Biology","English","Hindi","History","Political Science","Economics","Accountancy"],"Class 12":["Physics","Chemistry","Maths","Biology","English","Hindi","History","Geography","Political Science","Economics","Accountancy","Business Studies"]};
-let C={"Maths":["Real Numbers - 30 min","Polynomials - 40 min","Triangles - 45 min","Trigonometry - 35 min"],"Science":["Light - 40 min","Electricity - 45 min","Chemical Reactions - 30 min"],"Social Science":["Nationalism - 40 min","Resources - 30 min"],"Physics":["Light - 40 min","Electricity - 50 min"],"Chemistry":["Chemical Reactions - 30 min","Acids Bases - 40 min"],"Biology":["Life Processes - 40 min"],"English":["First Flight Ch-1 - 20 min","Grammar - 30 min"],"Hindi":["Kshitij Ch-1 - 25 min","Vyakaran - 30 min"],"History":["Nationalism - 40 min"],"Geography":["Resources - 30 min"],"Political Science":["Power Sharing - 25 min"],"Economics":["Ch-1 - 30 min"],"Accountancy":["Ch-1 - 40 min"],"Business Studies":["Ch-1 - 30 min"],"SST":["History Ch-1 - 30 min","Geography Ch-1 - 25 min"],"Sanskrit":["Path 1 - 20 min"],"Computer":["Basics - 20 min"]};
+let S={
+"B.Tech / B.E.":["Maths","Physics","Programming in C","Data Structures","DBMS","Operating System","Computer Networks","AI / ML"],
+"BCA":["Maths","C Programming","Python","DBMS","Web Development","Java","Computer Networks","Data Structures"],
+"B.Sc":["Physics","Chemistry","Maths","Biology","Botany","Zoology","Computer Science"],
+"B.Com":["Accountancy","Business Law","Economics","Marketing","Income Tax","Auditing","Business Studies"],
+"B.A.":["History","Political Science","Geography","Hindi","English","Economics","Psychology","Sociology"],
+"BBA":["Management","Marketing","Accounting","Business Law","Economics","HR","Finance"],
+"MBA":["Marketing","Finance","HR","Operations","Business Analytics","Strategy"],
+"MCA":["Advanced Java","DBMS","AI","Web Tech","Cloud Computing","Data Science"],
+"Diploma / Polytechnic":["Maths","Physics","Electrical","Mechanical","Civil","Computer Basics","Workshop"]
+};
+let C={
+"Maths":["Unit 1 - Calculus - 45 min","Unit 2 - Algebra - 40 min","PYQ - 30 min"],
+"Physics":["Unit 1 - Mechanics - 40 min","Unit 2 - Optics - 35 min","Numerical Practice - 30 min"],
+"Programming in C":["Loops & Arrays - 40 min","Pointers - 45 min","Practice 10 Qs - 30 min"],
+"Data Structures":["Stack & Queue - 40 min","Linked List - 45 min","Trees - 40 min"],
+"DBMS":["SQL Queries - 40 min","Normalization - 35 min","ER Diagram - 30 min"],
+"Operating System":["Process Scheduling - 40 min","Deadlock - 35 min","Memory Management - 40 min"],
+"Computer Networks":["OSI Model - 30 min","TCP/IP - 35 min","Routing - 30 min"],
+"AI / ML":["Python Basics - 30 min","ML Algorithms - 45 min","Project - 60 min"],
+"Python":["Basics - 30 min","OOP - 40 min","Project - 50 min"],
+"Web Development":["HTML CSS - 30 min","JavaScript - 40 min","React - 45 min"],
+"Java":["OOP - 40 min","Collections - 35 min","Project - 50 min"],
+"Accountancy":["Journal Entries - 40 min","Final Accounts - 45 min","PYQ - 30 min"],
+"Marketing":["Unit 1 - Basics - 30 min","Digital Marketing - 40 min","Case Study - 30 min"],
+"Economics":["Micro - 35 min","Macro - 35 min","Numerical - 30 min"],
+"History":["Ancient - 35 min","Medieval - 35 min","Modern - 40 min"],
+"Political Science":["Indian Constitution - 40 min","Political Theory - 30 min"],
+"Management":["Principles - 30 min","Planning - 30 min","Case Study - 25 min"]
+};
 let cur="Maths";
-function setCls(){cur=S[document.getElementById('cls').value][0];render();}
-function render(){let cl=document.getElementById('cls').value,bo=document.getElementById('board').value;let t=document.getElementById('tabs');t.innerHTML="";S[cl].forEach(s=>{let b=document.createElement('button');b.innerText=s;if(s==cur)b.className='active';b.onclick=()=>{cur=s;render()};t.appendChild(b)});let ch=C[cur]||["Chapter 1 - 30 min","Chapter 2 - 35 min","Chapter 3 - 40 min"];document.getElementById('list').innerHTML=`<p style="text-align:left;color:#aaa">📍 ${bo} | ${cl} | ${cur}</p>`+ch.map(x=>`<div class="card"><h3 style="color:#a3e635;margin:0">${cur}</h3><p>${x} | ${bo}</p><button onclick="this.innerText='✅ Ho Gaya - Shabash!';this.parentElement.style.opacity='0.6'">✅ Ho Gaya</button></div>`).join('');}
+function setCourse(){cur=S[document.getElementById('course').value][0];render();}
+function render(){let co=document.getElementById('course').value,se=document.getElementById('sem').value;let t=document.getElementById('tabs');t.innerHTML="";S[co].forEach(s=>{let b=document.createElement('button');b.innerText=s;if(s==cur)b.className='active';b.onclick=()=>{cur=s;render()};t.appendChild(b)});let ch=C[cur]||["Unit 1 - 40 min","Unit 2 - 40 min","Unit 3 - 35 min","PYQ + Notes - 30 min"];document.getElementById('list').innerHTML=`<p style="text-align:left;color:#fff">🎓 ${co} | ${se} | ${cur}</p>`+ch.map(x=>`<div class="card"><h3 style="margin:0">${cur}</h3><p>${x}</p><button onclick="this.innerText='✅ Ho Gaya - Shabash!';this.parentElement.style.opacity='0.6'">✅ Ho Gaya</button></div>`).join('')+`<div class="card" style="border:2px solid #be185d"><h3>💼 Placement / Internship</h3><p>Aptitude - 30 min | Resume - 20 min | Interview Qs - 30 min</p><button onclick="this.innerText='✅ Done!'">✅ Ho Gaya</button></div>`;}
 render();
 </script>
 </body>
